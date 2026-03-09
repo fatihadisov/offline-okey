@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Okey 101</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOBBY SCREEN -->
+  <div id="lobby-screen">
+    <div class="lobby-container">
+      <div class="logo">
+        <h1>OKEY <span class="gold">101</span></h1>
+        <p class="subtitle">Turkish Tile Game</p>
+      </div>
+      <div class="join-form" id="join-form">
+        <input type="text" id="player-name" placeholder="Your name" maxlength="12" autocomplete="off" />
+        <button id="join-btn" class="btn btn-primary">Join Game</button>
+      </div>
+      <div class="players-list" id="players-list">
+        <h3>Players</h3>
+        <div id="player-slots">
+          <div class="player-slot empty">Waiting...</div>
+          <div class="player-slot empty">Waiting...</div>
+          <div class="player-slot empty">Waiting...</div>
+          <div class="player-slot empty">Waiting...</div>
+        </div>
+      </div>
+      <button id="start-btn" class="btn btn-gold" style="display:none">Start Game</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" style="display:none">
+    <!-- Header -->
+    <div id="game-header">
+      <div class="header-left">
+        <span class="round-badge">Round <span id="round-num">1</span></span>
+      </div>
+      <div class="header-center">
+        <div class="indicator-display">
+          <span class="indicator-label">Indicator</span>
+          <div id="indicator-tile" class="tile mini"></div>
+          <span class="joker-label">Joker: <span id="joker-info"></span></span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="scores-btn" class="btn btn-small">Scores</button>
+      </div>
+    </div>
+
+    <!-- Opponents -->
+    <div id="opponents-area">
+      <!-- Filled dynamically -->
+    </div>
+
+    <!-- Status message -->
+    <div id="status-bar">
+      <span id="status-message">Waiting...</span>
+    </div>
+
+    <!-- Table melds -->
+    <div id="table-area">
+      <div id="table-melds">
+        <!-- Melds go here -->
+      </div>
+    </div>
+
+    <!-- Draw / Discard area -->
+    <div id="draw-discard-area">
+      <div id="draw-pile" class="pile-stack">
+        <div class="pile-tile back"></div>
+        <span class="pile-count" id="draw-count">0</span>
+        <span class="pile-label">Draw</span>
+      </div>
+      <div id="discard-pile" class="pile-stack">
+        <div id="discard-top" class="tile empty-pile"></div>
+        <span class="pile-label">Discard</span>
+      </div>
+    </div>
+
+    <!-- Player's hand -->
+    <div id="player-hand-area">
+      <div id="player-hand">
+        <!-- Tiles go here -->
+      </div>
+    </div>
+
+    <!-- Action bar -->
+    <div id="action-bar">
+      <button id="sort-color-btn" class="btn btn-action">Sort Color</button>
+      <button id="sort-number-btn" class="btn btn-action">Sort Number</button>
+      <button id="meld-btn" class="btn btn-meld" disabled>Meld</button>
+      <button id="discard-btn" class="btn btn-discard" disabled>Discard</button>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="score-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h2 id="modal-title">Scores</h2>
+      <div id="score-table-container"></div>
+      <div id="round-penalties" style="display:none"></div>
+      <button id="modal-close-btn" class="btn btn-primary">Close</button>
+      <button id="next-round-btn" class="btn btn-gold" style="display:none">Next Round</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <!-- Add to meld modal -->
+  <div id="add-meld-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h3>Add to which meld?</h3>
+      <div id="meld-choices"></div>
+      <button class="btn btn-action" onclick="closeAddMeldModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
